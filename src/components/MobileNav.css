@@ -1,0 +1,25 @@
+.dock { --spring: cubic-bezier(.34,1.3,.4,1); position: fixed; left: 0; right: 0; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 12px; pointer-events: none; }
+.glass { pointer-events: auto; background: #111111c2; -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); border: 1px solid #ffffff24; box-shadow: 0 12px 32px #0008, inset 0 1px 0 #ffffff1a; }
+.bar { width: min(100%, 26rem); padding: 6px; border-radius: 999px; transition: width .45s var(--spring), padding .3s; }
+.track { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); }
+.slider { position: absolute; inset: 0 auto 0 0; width: 20%; border-radius: 999px; background: #ffffff17; border: 1px solid #ffffff1f; transition: translate .45s var(--spring); }
+.tab { position: relative; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #999; transition: height .3s, color .3s; -webkit-tap-highlight-color: transparent; }
+.tab svg { transition: scale .35s var(--spring); }
+.tab span { font-size: 10px; line-height: 14px; max-height: 14px; overflow: hidden; transition: opacity .2s, max-height .3s; }
+.tab:active svg { scale: .9; }
+.tab-on { color: #C6FF3D; font-weight: 600; }
+.tab-on svg { scale: 1.1; }
+.dock-compact .bar { width: min(78%, 17rem); padding: 4px; }
+.dock-compact .tab { height: 40px; }
+.dock-compact .tab:not(.tab-on) span { opacity: 0; max-height: 0; }
+.fab { width: min(100%, 17rem); border-radius: 24px; color: #fff; font-size: 13px; overflow: hidden; transition: width .4s var(--spring), opacity .25s, translate .35s var(--spring), scale .35s var(--spring); animation: fab-in .4s var(--spring) backwards; }
+.fab-open { width: min(100%, 22rem); }
+.fab-hidden { opacity: 0; translate: 0 12px; scale: .9; pointer-events: none; height: 0; border: 0; }
+.fab-head { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 16px; }
+.dot { width: 8px; height: 8px; flex: none; border-radius: 9px; background: #888; }
+.dot-live { background: #C6FF3D; }
+.fab-body { display: grid; gap: 8px; padding: 0 12px 12px; text-align: center; color: #bbb; animation: fab-in .3s; }
+.fab-action, .fab-dismiss { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border-radius: 999px; }
+.fab-action { background: #C6FF3D; color: #080808; font-weight: 600; }
+@keyframes fab-in { from { opacity: 0; translate: 0 12px; } }
+@media (prefers-reduced-motion: reduce) { .dock * { transition: none !important; animation: none !important; } }

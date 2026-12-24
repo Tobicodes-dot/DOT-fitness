@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Activity, ChartNoAxesCombined, Dumbbell, History, Home, Menu, Play, Settings, Utensils, X } from "lucide-react";
+import { Activity, ChartNoAxesCombined, Dumbbell, History, Home, Play, Settings, Utensils } from "lucide-react";
 import Dashboard from "./components/Dashboard";
+import MobileNav from "./components/MobileNav";
 import Session from "./components/Session";
 import { Panel, Ring, Sessions } from "./components/ui";
 import { summarise, useSaved, workout } from "./data";
@@ -9,7 +10,6 @@ const NAV = [["Dashboard", Home], ["My Workouts", Dumbbell], ["Exercise Library"
 
 export default function App() {
   const [page, setPage] = useState("Dashboard");
-  const [menu, setMenu] = useState(false);
   const [history, setHistory] = useSaved("dot-history", []);
   const [target, setTarget] = useSaved("dot-target", 4);
   const [open, setOpen] = useState(false);
@@ -17,7 +17,7 @@ export default function App() {
   const [done, setDone] = useState([]);
   const stats = summarise(history);
 
-  const go = (p) => { setPage(p); setMenu(false); };
+  const go = (p) => { setPage(p); };
   const start = () => { setStartedAt((t) => t ?? Date.now()); setOpen(true); };
   const toggle = (n) => setDone((d) => (d.includes(n) ? d.filter((x) => x !== n) : [...d, n]));
   const finish = () => {
@@ -29,10 +29,9 @@ export default function App() {
   return (
     <div className="min-h-screen p-3 md:p-5">
       <div className="backdrop" aria-hidden="true" />
-      <aside className={`panel fixed inset-y-3 left-3 z-20 flex w-60 flex-col overflow-y-auto transition-all duration-300 lg:visible lg:translate-x-0 ${menu ? "!bg-[#111]" : "invisible -translate-x-[120%]"}`}>
+      <aside className={`panel fixed inset-y-3 left-3 z-20 hidden w-60 lg:flex flex-col overflow-y-auto`}>
         <div className="flex justify-between">
           <p className="text-2xl font-black">D.O.T<span className="text-[#C6FF3D]">.</span><span className="block text-xs font-normal text-neutral-400">Discipline Over Temptation</span></p>
-          <button className="self-start lg:hidden" onClick={() => setMenu(false)} aria-label="Close menu"><X size={20} /></button>
         </div>
         <nav className="mt-8 space-y-1">
           {NAV.map(([label, Icon]) => (
@@ -43,9 +42,8 @@ export default function App() {
         </nav>
       </aside>
 
-      <main className="mx-auto max-w-7xl lg:ml-64">
+      <main className="mx-auto max-w-7xl pb-48 lg:ml-64 lg:pb-0">
         <header className="rise mb-5 flex flex-wrap items-center gap-3 py-2">
-          <button className="btn lg:hidden" onClick={() => setMenu(true)} aria-label="Open menu"><Menu size={18} /></button>
           <div className="mr-auto">
             <h1 className="text-2xl font-bold md:text-3xl">{page === "Dashboard" ? "Hi, Michael" : page}</h1>
             <p className="text-sm text-neutral-300">{new Date().toLocaleDateString("en", { weekday: "long", day: "numeric", month: "long" })}. Show up and do the work.</p>
@@ -54,6 +52,9 @@ export default function App() {
         </header>
 
         <div key={page}>
+          {(page === "Progress" || page === "Settings") && <div className="mb-4 flex gap-2 lg:hidden">
+            {page === "Progress" ? <button className="btn" onClick={() => go("Training History")}>Training history</button> : <button className="btn" onClick={() => go("Nutrition")}>Nutrition</button>}
+          </div>}
           {page === "Dashboard" && <Dashboard {...{ history, stats, target, start, go }} />}
           {page === "My Workouts" && <Panel title={workout.name}><p className="mb-4 text-sm text-neutral-300">{workout.muscles.join(", ")}</p><button className="btn btn-lime" onClick={start}>Open session</button></Panel>}
           {page === "Exercise Library" && <div className="grid gap-4 md:grid-cols-2">{workout.exercises.map((e, i) => <Panel key={e.name} title={e.name} delay={i}><p className="text-sm text-neutral-300">{e.muscles.join(", ")}. {e.sets}</p></Panel>)}</div>}
@@ -63,6 +64,7 @@ export default function App() {
           {page === "Settings" && <Panel title="Training profile"><label className="flex items-center gap-3 text-sm">Weekly workout target<select value={target} onChange={(e) => setTarget(Number(e.target.value))} className="rounded-lg bg-[#111] p-2">{[1, 2, 3, 4, 5, 6, 7].map((n) => <option key={n}>{n}</option>)}</select></label></Panel>}
         </div>
       </main>
+      <MobileNav {...{ page, go, startedAt }} count={done.length} resume={start} />
       <Session {...{ open, done, toggle, finish }} close={() => setOpen(false)} />
     </div>
   );
