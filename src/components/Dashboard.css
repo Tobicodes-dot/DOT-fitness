@@ -1,0 +1,5 @@
+.panel.hero { background: linear-gradient(0deg, #080808f2 15%, #08080833), url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80") center / cover, #1a1f0e; }
+.panel.focus { background: radial-gradient(circle at 100% 0, #c6ff3d38, transparent 60%), #111111e0; }
+.grow { transform-origin: left; animation: grow .8s ease-out backwards; }
+@keyframes grow { from { scale: 0 1; } }
+@media (prefers-reduced-motion: reduce) { .grow { animation: none; } }

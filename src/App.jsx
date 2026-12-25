@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { Activity, ChartNoAxesCombined, Dumbbell, History, Home, Play, Settings, Utensils } from "lucide-react";
+import { Play } from "lucide-react";
 import Dashboard from "./components/Dashboard";
 import MobileNav from "./components/MobileNav";
 import Session from "./components/Session";
 import { Panel, Ring, Sessions } from "./components/ui";
 import { summarise, useSaved, workout } from "./data";
 
-const NAV = [["Dashboard", Home], ["My Workouts", Dumbbell], ["Exercise Library", Activity], ["Training History", History], ["Progress", ChartNoAxesCombined], ["Nutrition", Utensils], ["Settings", Settings]];
+const NAV = [["Overview", "Dashboard"], ["Workouts", "My Workouts"], ["Exercises", "Exercise Library"], ["Progress", "Progress"], ["Profile", "Settings"]];
+const PARENT = { "Training History": "Progress", Nutrition: "Settings" };
 
 export default function App() {
   const [page, setPage] = useState("Dashboard");
@@ -29,20 +30,18 @@ export default function App() {
   return (
     <div className="min-h-screen p-3 md:p-5">
       <div className="backdrop" aria-hidden="true" />
-      <aside className={`panel fixed inset-y-3 left-3 z-20 hidden w-60 lg:flex flex-col overflow-y-auto`}>
-        <div className="flex justify-between">
-          <p className="text-2xl font-black">D.O.T<span className="text-[#C6FF3D]">.</span></p>
-        </div>
-        <nav className="mt-8 space-y-1">
-          {NAV.map(([label, Icon]) => (
-            <button key={label} onClick={() => go(label)} aria-current={page === label ? "page" : undefined} className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm transition ${page === label ? "bg-[#C6FF3D] font-semibold text-[#080808]" : "text-neutral-300 hover:bg-white/10"}`}>
-              <Icon size={17} />{label}
-            </button>
-          ))}
+      <header className="rise mx-auto mb-4 hidden max-w-7xl items-center justify-between lg:flex">
+        <p className="text-2xl font-black">D.O.T<span className="text-[#C6FF3D]">.</span></p>
+        <nav className="flex gap-2" aria-label="Primary">
+          {NAV.map(([label, target]) => {
+            const on = (PARENT[page] || page) === target;
+            return <button key={label} onClick={() => go(target)} aria-current={on ? "page" : undefined} className={`btn !rounded-full ${on ? "btn-lime" : ""}`}>{label}</button>;
+          })}
         </nav>
-      </aside>
+        <button onClick={() => go("Settings")} aria-label="Profile" className="grid h-11 w-11 place-items-center rounded-full border border-[#C6FF3D] bg-[#111] font-bold">M</button>
+      </header>
 
-      <main className="mx-auto max-w-7xl pb-48 lg:ml-64 lg:pb-0">
+      <main className="mx-auto max-w-7xl pb-48 lg:pb-0">
         <header className="rise mb-5 flex flex-wrap items-center gap-3 py-2">
           <div className="mr-auto">
             <h1 className="text-2xl font-bold md:text-3xl">{page === "Dashboard" ? "Hi, Michael" : page}</h1>
@@ -52,7 +51,7 @@ export default function App() {
         </header>
 
         <div key={page}>
-          {(page === "Progress" || page === "Settings") && <div className="mb-4 flex gap-2 lg:hidden">
+          {(page === "Progress" || page === "Settings") && <div className="mb-4 flex gap-2">
             {page === "Progress" ? <button className="btn" onClick={() => go("Training History")}>Training history</button> : <button className="btn" onClick={() => go("Nutrition")}>Nutrition</button>}
           </div>}
           {page === "Dashboard" && <Dashboard {...{ history, stats, target, start, go }} />}
