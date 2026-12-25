@@ -31,7 +31,7 @@ export default function App() {
       <div className="backdrop" aria-hidden="true" />
       <aside className={`panel fixed inset-y-3 left-3 z-20 hidden w-60 lg:flex flex-col overflow-y-auto`}>
         <div className="flex justify-between">
-          <p className="text-2xl font-black">D.O.T<span className="text-[#C6FF3D]">.</span><span className="block text-xs font-normal text-neutral-400">Discipline Over Temptation</span></p>
+          <p className="text-2xl font-black">D.O.T<span className="text-[#C6FF3D]">.</span></p>
         </div>
         <nav className="mt-8 space-y-1">
           {NAV.map(([label, Icon]) => (
