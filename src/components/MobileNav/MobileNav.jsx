@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChartNoAxesCombined, ChevronDown, Dumbbell, Home, ListChecks, Play, User, X } from "lucide-react";
-import { workout } from "../data";
+import { workout } from "../../data/workout";
 import "./MobileNav.css";
 
 const TABS = [

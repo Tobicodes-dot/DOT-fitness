@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
-import { workout } from "../data";
+import { workout } from "../../data/workout";
 
 export default function Session({ open, done, toggle, close, finish }) {
   const ref = useRef(null);

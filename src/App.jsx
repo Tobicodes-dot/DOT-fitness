@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Play } from "lucide-react";
-import Dashboard from "./components/Dashboard";
-import MobileNav from "./components/MobileNav";
-import Session from "./components/Session";
-import { Panel, Ring, Sessions } from "./components/ui";
-import { summarise, useSaved, workout } from "./data";
+import Dashboard from "./components/Dashboard/Dashboard";
+import MobileNav from "./components/MobileNav/MobileNav";
+import Session from "./components/Session/Session";
+import { Panel, Ring, Sessions } from "./components/ui/ui";
+import { workout } from "./data/workout";
+import { useSaved } from "./hooks/useSaved";
+import { summarise } from "./utils/summarise";
 
 const NAV = [["Overview", "Dashboard"], ["Workouts", "My Workouts"], ["Exercises", "Exercise Library"], ["Progress", "Progress"], ["Profile", "Settings"]];
 const PARENT = { "Training History": "Progress", Nutrition: "Settings" };
@@ -31,7 +33,7 @@ export default function App() {
     <div className="min-h-screen p-3 md:p-5">
       <div className="backdrop" aria-hidden="true" />
       <header className="rise mx-auto mb-4 hidden max-w-7xl items-center justify-between lg:flex">
-        <p className="text-2xl font-black">D.O.T<span className="text-[#C6FF3D]">.</span></p>
+        <p className="text-2xl font-black">.<span className="text-[#C6FF3D]">Fitness</span></p>
         <nav className="flex gap-2" aria-label="Primary">
           {NAV.map(([label, target]) => {
             const on = (PARENT[page] || page) === target;

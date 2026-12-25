@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Check, Play } from "lucide-react";
-import { Panel, Ring, Sessions } from "./ui";
-import { workout } from "../data";
+import { Panel, Ring, Sessions } from "../ui/ui";
+import { workout } from "../../data/workout";
 
 const same = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();
 const weekDays = () => {

@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import "./Loader.css";
 
 const PLATES = [{ h: 112, w: 18 }, { h: 88, w: 14 }, { h: 60, w: 11 }];
-const WORDS = ["Discipline", "Over", "Temptation"];
 
 function Side({ flip }) {
   return (
@@ -29,16 +28,13 @@ export default function Loader({ children }) {
 
   if (done) return children;
   return (
-    <div className={`loader ${leaving ? "loader-out" : ""}`} role="status" aria-label="Loading D.O.T Fitness">
-      <p className="ghost" aria-hidden="true">D.O.T</p>
+    <div className={`loader ${leaving ? "loader-out" : ""}`} role="status" aria-label="Loading .Fitness">
+      <p className="ghost" aria-hidden="true">.Fitness</p>
       <div className="barbell" aria-hidden="true">
         <Side flip />
-        <div className="shaft"><span className="text-3xl font-black">D.O.T<span className="text-[#C6FF3D]">.</span></span></div>
+        <div className="shaft"><span className="text-3xl font-black">.<span className="text-[#C6FF3D]">Fitness</span></span></div>
         <Side />
       </div>
-      <p className="flex gap-2 text-lg font-bold" aria-hidden="true">
-        {WORDS.map((w, i) => <span key={w} className="word" style={{ animationDelay: `${250 + i * 500}ms` }}>{w}</span>)}
-      </p>
       <p className="text-sm tabular-nums text-neutral-400" aria-hidden="true">{percent}%</p>
     </div>
   );
