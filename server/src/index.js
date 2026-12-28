@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import helmet from "helmet";
+import { prisma } from "./lib/prisma.js";
 
 dotenv.config();
 
@@ -25,6 +26,25 @@ app.get("/api/health", (req, res) => {
         success: true,
         message: ".fitness API is running"
     });
+});
+
+
+
+app.get("/api/db-test", async (req, res) => {
+    try {
+        await prisma.$connect();
+
+        res.json({
+            success: true,
+            message: "Database connected successfully",
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            success: false,
+            message: "Database connection failed",
+        });
+    }
 });
 
 app.listen(PORT, () => {
