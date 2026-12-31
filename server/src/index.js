@@ -4,10 +4,12 @@ import cors from "cors";
 import dotenv from "dotenv";
 import helmet from "helmet";
 import { prisma } from "./lib/prisma.js";
-
+import authRoutes from "./routes/auth.routes.js";
+import cookieParser from "cookie-parser";
 dotenv.config();
 
 const app = express();
+app.use(cookieParser());
 const PORT = process.env.PORT || 5000;
 
 app.use(helmet());
@@ -19,6 +21,7 @@ app.use(cors({
     // allowedHeaders: ["Content-Type", "Authorization"],
 }));
 
+
 app.use(express.json());
 
 app.get("/api/health", (req, res) => {
@@ -28,7 +31,7 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-
+app.use("/api/auth", authRoutes);
 
 app.get("/api/db-test", async (req, res) => {
     try {
