@@ -4,6 +4,14 @@ import bcrypt from "bcrypt";
 import { prisma } from "../lib/prisma.js";
 import jwt from "jsonwebtoken";
 import { authenticateToken } from "../middleware/auth.middleware.js";
+import {
+    generateAccessToken,
+    generateRefreshToken,
+    hashRefreshToken,
+    getRefreshTokenExpiry,
+} from "../utils/tokens.js";
+
+import { refreshCookieOptions } from "../utils/cookies.js";
 
 const router = Router();
 
@@ -107,25 +115,11 @@ router.post("/login", async (req, res) => {
             });
         }
 
-        const normalizedEmail = email.trim().toLowerCase();
-
         const user = await prisma.user.findUnique({
-            where: { email: normalizedEmail },
+            where: { email: email.trim().toLowerCase() },
         });
 
-        if (!user) {
-            return res.status(401).json({
-                success: false,
-                message: "Invalid email or password.",
-            });
-        }
-
-        const passwordMatches = await bcrypt.compare(
-            password,
-            user.passwordHash
-        );
-
-        if (!passwordMatches) {
+        if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
             return res.status(401).json({
                 success: false,
                 message: "Invalid email or password.",
@@ -136,16 +130,23 @@ router.post("/login", async (req, res) => {
             throw new Error("JWT_SECRET is not configured.");
         }
 
-        const token = jwt.sign(
-            { sub: user.id },
-            process.env.JWT_SECRET,
-            { expiresIn: process.env.JWT_EXPIRES_IN || "1d" }
-        );
+        const accessToken = generateAccessToken(user.id);
+        const refreshToken = generateRefreshToken();
+
+        await prisma.refreshToken.create({
+            data: {
+                tokenHash: hashRefreshToken(refreshToken),
+                userId: user.id,
+                expiresAt: getRefreshTokenExpiry(),
+            },
+        });
+
+        res.cookie("refreshToken", refreshToken, refreshCookieOptions);
 
         return res.status(200).json({
             success: true,
             message: "Login successful.",
-            token,
+            accessToken,
             user: {
                 id: user.id,
                 name: user.name,
